@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="rose-petal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Petal 2027 — Free Interactive Preview</title>
+  <meta name="description" content="All-in-one soft life planner web app for 2027. 10 life areas, 58 interactive pages, 6 aesthetic themes, 100% private & offline." />
+  <meta name="theme-color" content="#B54866" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="demoBanner" class="demo-banner hidden">
+    <span>✨ <strong>Free Interactive Preview</strong> — Exploring 4 of 10 areas. Full version unlocks all 10 areas &amp; 58 interactive pages forever.</span>
+    <button class="btn-chip" id="demoInfoBtn" type="button">What's in Full?</button>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" id="brandHomeBtn" type="button" aria-label="Go to Today">
+        <span class="brand-mark" aria-hidden="true">✿</span>
+        <span class="brand-word">petal<span class="brand-dot">.</span></span>
+        <span class="brand-year">2027</span>
+      </button>
+
+      <nav class="area-nav" id="desktopNav" aria-label="Life areas"></nav>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="quickThemeBtn" type="button" title="Switch Theme" aria-label="Switch Theme">
+          <span class="swatch-dot"></span>
+        </button>
+        <button class="icon-btn" id="guideBtn" type="button" title="Quick Guide (?)" aria-label="Quick Guide">?</button>
+        <button class="icon-btn" id="settingsBtn" type="button" title="Settings &amp; Sync" aria-label="Settings &amp; Sync">⚙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="subtab-bar-wrap">
+      <div class="area-header-row">
+        <div class="area-title-group">
+          <span class="area-kicker" id="areaKicker">01 / 10 AREAS</span>
+          <h1 class="area-heading" id="areaHeading">Today</h1>
+        </div>
+        <div class="area-meta-pills" id="areaMetaPills"></div>
+      </div>
+      <div class="subtabs" id="subtabsBar" role="tablist" aria-label="Section pages"></div>
+    </div>
+
+    <section class="workspace" id="workspace" aria-live="polite"></section>
+  </main>
+
+  <nav class="mobile-dock" id="mobileNav" aria-label="Mobile life areas"></nav>
+
+  <!-- Modal Root -->
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" id="modalCard">
+      <div class="modal-head">
+        <h2 class="modal-title" id="modalTitle">Modal</h2>
+        <button class="icon-btn" id="modalCloseBtn" type="button" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script>window.PETAL_DEMO = true;</script>
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

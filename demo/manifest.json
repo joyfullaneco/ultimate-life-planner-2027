@@ -1,0 +1,23 @@
+{
+  "name": "Petal 2027 — Ultimate Life Planner",
+  "short_name": "Petal 2027",
+  "description": "Your all-in-one soft life planner web app — 10 areas, 58 interactive pages, 100% private & offline.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFF8F6",
+  "theme_color": "#B54866",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
