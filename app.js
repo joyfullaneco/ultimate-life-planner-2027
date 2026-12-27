@@ -134,6 +134,7 @@
         }
         currentArea = areaId;
         currentPage = areaObj.pages[0].id;
+        window.scrollTo(0, 0);
         renderAll();
       });
     });
@@ -164,6 +165,7 @@
     sub.querySelectorAll('[data-page]').forEach(btn => {
       btn.addEventListener('click', () => {
         currentPage = btn.dataset.page;
+        window.scrollTo(0, 0);
         renderAll();
       });
     });
@@ -280,7 +282,7 @@
                 </div>
                 <div class="water-row">
                   ${Array.from({length:8}, (_, i) => `
-                    <button class="water-drop ${i < state.today.water ? 'filled' : ''}" data-water="${i+1}" type="button" aria-label="Glass ${i+1}">💧</button>
+                    <button class="water-drop ${i < state.today.water ? 'filled' : ''}" data-water="${i+1}" type="button" aria-label="Glass ${i+1}"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5C12 2.5 5 10.4 5 15a7 7 0 0 0 14 0c0-4.6-7-12.5-7-12.5z"/></svg></button>
                   `).join('')}
                 </div>
 
@@ -1505,12 +1507,12 @@
               <div class="card">
                 <div class="card-head"><h3 class="card-title">🌿 ${esc(p.name)}</h3><span class="badge sage">Every ${p.every}d</span></div>
                 <p class="card-sub" style="margin-bottom:12px;">Light: ${esc(p.light)} · Watered: ${esc(p.lastWatered)}</p>
-                <button class="btn sm sage" data-plt="${p.id}" type="button">💧 Watered Today</button>
+                <button class="btn sm sage" data-plt="${p.id}" type="button">❀ Watered Today</button>
               </div>
             `).join('')}
           </div>
         `;
-        ws.querySelectorAll('[data-plt]').forEach(b => b.onclick = () => { const p = state.home.plants.find(x=>x.id===b.dataset.plt); p.lastWatered = 'Just now'; saveState(); renderAll(); toast(p.name + ' watered 💧'); });
+        ws.querySelectorAll('[data-plt]').forEach(b => b.onclick = () => { const p = state.home.plants.find(x=>x.id===b.dataset.plt); p.lastWatered = 'Just now'; saveState(); renderAll(); toast(p.name + ' watered ❀'); });
         break;
       }
 
